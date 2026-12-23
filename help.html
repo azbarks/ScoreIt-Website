@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help — ScoreIt</title>
+<meta name="description" content="How to use ScoreIt — starting a game, the built-in rules for Hearts, Rummy 500, Rummikub, Five Crowns, Phase 10, Farkle, Spades and Euchre, entering and fixing rounds, ending a game, and running a series.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.help-hero {
+  padding: 60px 0 48px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 56px;
+}
+.help-hero h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin-top: .3em; }
+.help-hero p  { font-size: 1.05rem; color: var(--ink-muted); margin-top: .7em; }
+
+.help-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Sidebar */
+.help-sidebar {
+  position: sticky;
+  top: 80px;
+}
+.help-sidebar nav { display: flex; flex-direction: column; gap: 4px; }
+.help-sidebar a {
+  color: var(--ink-muted);
+  font-size: .92rem;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  transition: background .12s, color .12s;
+}
+.help-sidebar a:hover,
+.help-sidebar a.active {
+  background: var(--ember-pale);
+  color: var(--ember);
+}
+.help-sidebar .section-group {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding: 16px 12px 4px;
+}
+
+/* Content */
+.help-section {
+  margin-bottom: 64px;
+  scroll-margin-top: 80px;
+}
+.help-section h2 {
+  font-size: 1.55rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 28px;
+}
+.help-section h2 .tab-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--ember-pale);
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.flame-bg { background: var(--flame-light) !important; }
+
+.help-section h3 {
+  font-size: 1.08rem;
+  margin: 24px 0 8px;
+  color: var(--ink);
+}
+.help-section p {
+  font-size: .96rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+  max-width: 62ch;
+}
+.help-section ul, .help-section ol {
+  margin: 8px 0 8px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.help-section li {
+  font-size: .95rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  max-width: 60ch;
+}
+
+/* Q&A */
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.faq-item summary {
+  padding: 15px 20px;
+  font-weight: 600;
+  font-size: .97rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface);
+  color: var(--ink);
+  user-select: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '+'; font-size: 1.2rem; color: var(--ember); transition: transform .2s; }
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item[open] summary { border-bottom: 1px solid var(--border); }
+.faq-body {
+  padding: 16px 20px;
+  font-size: .93rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+  background: var(--ground);
+}
+.faq-body p + p { margin-top: .7em; }
+
+/* Tip box */
+.tip {
+  background: var(--ember-pale);
+  border-left: 3px solid var(--ember);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: .93rem;
+  color: var(--ink);
+}
+.tip strong { color: var(--ember); }
+
+/* Status pills */
+.actions-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 14px 0;
+}
+.action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: .85rem;
+  font-weight: 600;
+  border: 1.5px solid;
+}
+.arrow { color: var(--ink-muted); font-weight: 700; }
+
+/* Field table */
+.field-table {
+  width: 100%;
+  max-width: 640px;
+  border-collapse: collapse;
+  font-size: .9rem;
+  margin: 16px 0 18px;
+}
+.field-table th {
+  background: var(--ember-pale);
+  color: var(--ember);
+  font-weight: 700;
+  text-align: left;
+  padding: 9px 14px;
+  border-bottom: 2px solid var(--border);
+}
+.field-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-muted);
+  vertical-align: top;
+}
+.field-table td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.field-table tr:last-child td { border-bottom: none; }
+
+@media (max-width: 700px) {
+  .help-layout { grid-template-columns: 1fr; }
+  .help-sidebar { display: none; }
+  .field-table td:first-child { white-space: normal; }
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/icon.png" alt="" class="nav-logo-icon">
+      ScoreIt
+    </a>
+    <ul class="nav-links">
+      <li><a href="help.html" aria-current="page">Help</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="index.html#download" class="nav-cta">Download</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<div class="page-content">
+
+  <div class="help-hero">
+    <p class="eyebrow">Documentation</p>
+    <h1>How to use ScoreIt</h1>
+    <p>Starting a game, entering each round, the built-in game rules, fixing a score, ending a game, and running a series of games over a trip or a weekend.</p>
+  </div>
+
+  <div class="help-layout">
+
+    <!-- Sidebar -->
+    <aside class="help-sidebar">
+      <nav aria-label="Help sections">
+        <div class="section-group">Start Here</div>
+        <a href="#getting-started">🚀 Getting Started</a>
+        <a href="#game-list">🗂 Your games</a>
+        <div class="section-group">Playing a game</div>
+        <a href="#new-game">🃏 Starting a game</a>
+        <a href="#game-types">♠️ Game types</a>
+        <a href="#rounds">✏️ Entering a round</a>
+        <a href="#game-page">🏆 Standings</a>
+        <a href="#fixing">🔧 Fixing a score</a>
+        <a href="#ending">🏁 Ending a game</a>
+        <div class="section-group">Series</div>
+        <a href="#series">📅 A series of games</a>
+        <a href="#nights">🌙 Adding a night</a>
+        <div class="section-group">More</div>
+        <a href="#players">👥 Recent players</a>
+        <a href="#admin">⚙️ Admin</a>
+        <a href="#data">💾 Your data</a>
+        <a href="#faq">❓ FAQ</a>
+      </nav>
+    </aside>
+
+    <!-- Main content -->
+    <div class="help-content">
+
+      <!-- Getting Started -->
+      <section class="help-section" id="getting-started">
+        <h2><span class="tab-icon">🚀</span> Getting Started</h2>
+        <p>ScoreIt is the score pad for the card table. It keeps a running total for every player, shows who's winning, and knows the rules for Hearts, Rummy 500, Rummikub, Five Crowns, Phase 10, Farkle, Spades and Euchre — including whether high or low wins and when the game is over.</p>
+
+        <h3>Your first game</h3>
+        <ol>
+          <li>Tap <strong>+</strong> at the top right and choose <strong>New Game</strong>.</li>
+          <li>Pick the game <strong>Type</strong> — say, Hearts — and type in the players' names.</li>
+          <li>Tap <strong>Start</strong>.</li>
+          <li>After each hand, tap <strong>+</strong> on the game screen, enter everyone's points, and tap <strong>Save</strong>.</li>
+        </ol>
+        <p>The standings update after every round. When someone reaches the target (100 in Hearts), the game ends itself and shows the winner with a 🏆.</p>
+        <div class="tip"><strong>Playing a game that isn't listed?</strong> Choose <strong>Generic</strong>. It just adds up points, highest total wins, and you end it whenever you like.</div>
+      </section>
+
+      <!-- Game list -->
+      <section class="help-section" id="game-list">
+        <h2><span class="tab-icon flame-bg">🗂</span> Your games</h2>
+        <p>The main screen lists everything you've played, newest first. If you've started any <a href="#series">series</a>, they're listed at the top, with your other games below.</p>
+        <p>Each game shows its type, how many players, the date, and who's <em>Leading</em> — or who was the <em>Winner</em> once it's over. Finished games are marked <strong>Final</strong>.</p>
+        <ul>
+          <li>Tap a game to open it.</li>
+          <li><strong>Swipe left</strong> on a game to delete it.</li>
+          <li>The <strong>⚙️ gear</strong> at the top left opens <a href="#admin">Admin</a>.</li>
+        </ul>
+      </section>
+
+      <!-- New game -->
+      <section class="help-section" id="new-game">
+        <h2><span class="tab-icon">🃏</span> Starting a game</h2>
+        <p>Tap <strong>+ → New Game</strong>.</p>
+        <table class="field-table">
+          <tr><th>Field</th><th>What it does</th></tr>
+          <tr><td>Type</td><td>The game you're playing. A one-line summary of its rules appears underneath. See <a href="#game-types">Game types</a>.</td></tr>
+          <tr><td>Winner</td><td><em>Highest total wins</em> or <em>Lowest total wins</em>. Set for you by the game type — change it if your family plays differently.</td></tr>
+          <tr><td>Played on</td><td>Today and now, unless you change it. Set an earlier date to record a game you played before.</td></tr>
+          <tr><td>Name</td><td>Optional. It fills in with the game's name; leave it blank and the game is named like "Hearts · Oct 4".</td></tr>
+          <tr><td>Players</td><td>Type a name in each slot. Use <strong>Add Player</strong> or <strong>Remove Last Player</strong> to change how many — each game has its own limits (Hearts is 3 to 6, for example).</td></tr>
+        </table>
+        <p><strong>Spades and Euchre</strong> are played in partnerships, so instead of players you get <strong>Team 1</strong> and <strong>Team 2</strong>, each with a team name and two players.</p>
+        <p><strong>Start</strong> stays grey until enough players have names.</p>
+      </section>
+
+      <!-- Game types -->
+      <section class="help-section" id="game-types">
+        <h2><span class="tab-icon flame-bg">♠️</span> Game types</h2>
+        <p>Each game type knows who wins and when the game is over. When you add a round, a reminder of how that game is scored appears at the top.</p>
+        <table class="field-table">
+          <tr><th>Game</th><th>Who wins</th><th>Game ends</th></tr>
+          <tr><td>Generic</td><td>Highest total</td><td>When you end it</td></tr>
+          <tr><td>Hearts</td><td><strong>Lowest</strong> total</td><td>Someone reaches 100</td></tr>
+          <tr><td>Rummy 500</td><td>Highest total</td><td>Someone reaches 500</td></tr>
+          <tr><td>Rummikub</td><td>Highest total</td><td>When you end it, after the rounds you agreed on</td></tr>
+          <tr><td>Five Crowns</td><td><strong>Lowest</strong> total</td><td>When you end it, after the eleventh hand</td></tr>
+          <tr><td>Phase 10</td><td><strong>Lowest</strong> total</td><td>When you end it, once someone finishes Phase 10</td></tr>
+          <tr><td>Farkle</td><td>Highest total</td><td>Someone reaches 10,000</td></tr>
+          <tr><td>Spades</td><td>Highest total (teams)</td><td>A team reaches 500</td></tr>
+          <tr><td>Euchre</td><td>Highest total (teams)</td><td>A team reaches 10</td></tr>
+        </table>
+
+        <h3>Scoring reminders</h3>
+        <ul>
+          <li><strong>Hearts</strong> — each heart is 1, the Queen of Spades is 13. The hands should add up to 26 (unless someone shot the moon).</li>
+          <li><strong>Rummy 500</strong> — your melds minus the cards left in your hand. It can be negative.</li>
+          <li><strong>Rummikub</strong> — whoever went out scores <em>plus</em> everyone else's leftover tiles; everyone else scores their own leftovers as a <em>minus</em> (tiles at face value, joker = 30). Each round should add up to 0.</li>
+          <li><strong>Five Crowns</strong> — cards left in hand: number cards at face value, J/Q/K = 11/12/13, wild = 20, Joker = 50.</li>
+          <li><strong>Phase 10</strong> — cards left in hand: 1–9 = 5 each, 10–12 = 10 each, Skip = 15, Wild = 25.</li>
+          <li><strong>Farkle</strong> — the points you banked that turn. Enter 0 for a farkle.</li>
+          <li><strong>Spades</strong> — each team's hand score: bid × 10 if made (+1 per bag), minus bid × 10 if set. Nil = ±100.</li>
+          <li><strong>Euchre</strong> — 1 for making it, 2 for all five tricks or a euchre, 4 for a loner sweep.</li>
+        </ul>
+      </section>
+
+      <!-- Rounds -->
+      <section class="help-section" id="rounds">
+        <h2><span class="tab-icon">✏️</span> Entering a round</h2>
+        <p>On the game screen, tap <strong>+</strong> at the top right. Enter each player's (or team's) points for that hand and tap <strong>Save</strong>. Leave a box empty for 0.</p>
+        <ul>
+          <li>Games that allow negative scores (Rummy 500, Rummikub, Spades, Hearts, Generic) show a keyboard with a minus sign.</li>
+          <li><strong>Hearts</strong> and <strong>Rummikub</strong> check your math: a <em>Round total</em> line shows, for example, <em>24 / 26</em> in orange when the hand doesn't add up, and green when it does. It's only a reminder — you can still save.</li>
+          <li>Games with a target score show <strong>Projected Totals</strong> — what everyone's total will be once you save this round.</li>
+        </ul>
+      </section>
+
+      <!-- Game page -->
+      <section class="help-section" id="game-page">
+        <h2><span class="tab-icon flame-bg">🏆</span> Standings</h2>
+        <p>The game screen shows, from the top:</p>
+        <ul>
+          <li><strong>The winner</strong> with a 🏆, once the game is over.</li>
+          <li><strong>Standings</strong> — everyone in order, with their place, total, and <strong>round wins</strong>. The order follows the Winner setting, so in Hearts the lowest total is on top. Players with the same total share a place.</li>
+          <li><strong>Game</strong> — the type, the date (tap it to change), the target score, how many rounds you've played, and the <strong>Winner</strong> setting, which you can switch between highest and lowest at any time.</li>
+          <li><strong>Rounds</strong> — every hand you've entered. The round's winner has a 👑 crown next to their score.</li>
+        </ul>
+        <h3>Round wins</h3>
+        <p>A player gets a round win when they had the best score in that hand all by themselves. If two players tie for the best score, nobody gets the win for that round. It's a fun extra — the total is still what decides the game.</p>
+      </section>
+
+      <!-- Fixing -->
+      <section class="help-section" id="fixing">
+        <h2><span class="tab-icon">🔧</span> Fixing a score</h2>
+        <ul>
+          <li><strong>Tap any round</strong> in the Rounds list to change its scores. The totals update when you save.</li>
+          <li><strong>Swipe left</strong> on a round to delete it — handy if you entered the same hand twice.</li>
+        </ul>
+        <p>You can fix rounds even after a game has ended.</p>
+      </section>
+
+      <!-- Ending -->
+      <section class="help-section" id="ending">
+        <h2><span class="tab-icon flame-bg">🏁</span> Ending a game</h2>
+        <p><strong>Games with a target end by themselves.</strong> As soon as someone reaches it — 100 in Hearts, 500 in Rummy 500 or Spades, 10,000 in Farkle, 10 in Euchre — the game is over and the winner is shown. If that happened because of a typo, fix the round and the game picks back up.</p>
+        <p><strong>Everything else you end yourself.</strong> Tap the <strong>•••</strong> button at the top right and choose <strong>End Game Now</strong>. Use it for Generic, Rummikub, Five Crowns (after the eleventh hand), Phase 10 (when someone finishes Phase 10), or any game you stop early.</p>
+        <p>Once a game is over, the <strong>+</strong> button is greyed out. Ended it by mistake? <strong>••• → Reopen Game</strong>.</p>
+      </section>
+
+      <!-- Series -->
+      <section class="help-section" id="series">
+        <h2><span class="tab-icon">📅</span> A series of games</h2>
+        <p>A <strong>series</strong> is a run of games with one overall winner — every night on a cruise, a weekend at the lake, or a season of family game nights. Each night is its own game, and the series keeps the big scoreboard.</p>
+
+        <h3>Starting a series</h3>
+        <p>Tap <strong>+ → New Series</strong>.</p>
+        <table class="field-table">
+          <tr><th>Field</th><th>What it does</th></tr>
+          <tr><td>Series name</td><td>Optional — "Alaska Cruise". Left blank, it's named like "Series · Oct 4".</td></tr>
+          <tr><td>Overall winner</td><td><strong>Most nights won</strong> — whoever wins the most games takes the series. Or <strong>Total score across nights</strong> — every night's points are added together, with a <em>Highest wins</em> / <em>Lowest wins</em> choice.</td></tr>
+          <tr><td>Starts</td><td>The first day of the series.</td></tr>
+          <tr><td>Players</td><td>Everyone who might play, 2 to 12. You'll pick who actually played each night.</td></tr>
+        </table>
+        <div class="tip"><strong>Which way to score it?</strong> <em>Most nights won</em> works for any mix of games. <em>Total score</em> only makes sense when every night is the same game — adding Hearts points to Farkle points doesn't mean much.</div>
+
+        <h3>The series screen</h3>
+        <ul>
+          <li><strong>Standings</strong> — everyone's nights won (or total points) and how many nights they played.</li>
+          <li><strong>Setup</strong> — the start date and how the winner is decided. You can change either one later and the standings recalculate.</li>
+          <li><strong>Nights</strong> — every game in the series, with who won or who's leading. Tap one to open it.</li>
+        </ul>
+
+        <h3>Ending a series</h3>
+        <p>When the trip's over, tap <strong>••• → End Series Now</strong>. The champion is shown with a 🏆 and "Takes the series". If two players are tied for first, no champion is named. <strong>Reopen Series</strong> undoes it.</p>
+      </section>
+
+      <!-- Nights -->
+      <section class="help-section" id="nights">
+        <h2><span class="tab-icon flame-bg">🌙</span> Adding a night</h2>
+        <p>Open the series and tap <strong>+</strong>. Pick the game type, the winner direction, the date and an optional name — just like a new game — then check off <strong>Who Played</strong>. Only those players are in tonight's game; everyone is checked to start with. Tap <strong>Start</strong>, and score it like any other game.</p>
+        <p>Each night is a fresh game: for the next one, tap <strong>+</strong> again on the series screen.</p>
+        <ul>
+          <li><strong>Most nights won</strong> counts a night once its game is over. Games with a target end themselves; for the rest, use <strong>••• → End Night Now</strong> in that night's game.</li>
+          <li><strong>Total score</strong> counts a night's points as soon as it has a round.</li>
+          <li>Spades and Euchre aren't offered for series nights, because they're scored by team rather than by player.</li>
+        </ul>
+        <p>Swipe left on a night to delete it. Deleting a whole series from the main screen deletes its nights too.</p>
+      </section>
+
+      <!-- Players -->
+      <section class="help-section" id="players">
+        <h2><span class="tab-icon">👥</span> Recent players</h2>
+        <p>ScoreIt remembers the names you've used. When you start a game or a series, they appear as buttons under <strong>Recent Players</strong> — tap one to drop it into the next empty slot, so you're not typing "Grandma" every night.</p>
+        <p>To remove a name, press and hold its button and choose <strong>Remove from History</strong>, or manage the whole list in <a href="#admin">Admin</a>. Removing a name never changes games you've already played.</p>
+      </section>
+
+      <!-- Admin -->
+      <section class="help-section" id="admin">
+        <h2><span class="tab-icon flame-bg">⚙️</span> Admin</h2>
+        <p>Tap the gear at the top left of the main screen.</p>
+        <ul>
+          <li><strong>Application</strong> — the version and build number. Include it when you <a href="support.html">contact support</a>.</li>
+          <li><strong>Data</strong> — how many games, series and rounds you've recorded.</li>
+          <li><strong>Presets</strong> — every game type and whether high or low wins.</li>
+          <li><strong>Player History</strong> — your saved names. Swipe one to delete it, or tap <strong>Clear All Names</strong>.</li>
+        </ul>
+      </section>
+
+      <!-- Data -->
+      <section class="help-section" id="data">
+        <h2><span class="tab-icon">💾</span> Your data</h2>
+        <p>Your games are saved on your iPhone or iPad as you go — there's no account and nothing to sign in to. They're included in your device's regular iCloud or computer backup, so they come back if you restore your phone.</p>
+        <p>They don't sync between devices: games you score on your iPhone stay on your iPhone. And deleting the ScoreIt app deletes your games with it.</p>
+      </section>
+
+      <!-- FAQ -->
+      <section class="help-section" id="faq">
+        <h2><span class="tab-icon">❓</span> FAQ</h2>
+
+        <details class="faq-item">
+          <summary>The + button is grey — I can't add a round.</summary>
+          <div class="faq-body">
+            <p>The game is over — either someone reached the target, or it was ended with End Game Now. If it shouldn't be over, fix the round that pushed someone past the target, or use <strong>••• → Reopen Game</strong>.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>We play Hearts where high score wins. Can I change it?</summary>
+          <div class="faq-body">
+            <p>Yes. Pick <strong>Highest total wins</strong> under Winner when you start the game, or change the <strong>Winner</strong> setting on the game screen at any time. The standings flip immediately.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Five Crowns didn't end after eleven hands.</summary>
+          <div class="faq-body">
+            <p>Five Crowns, Phase 10, Rummikub and Generic don't have a points target, so ScoreIt doesn't know when you're done. Tap <strong>••• → End Game Now</strong> when you finish.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why is the Hearts round total orange?</summary>
+          <div class="faq-body">
+            <p>The points in a hand of Hearts should add up to 26, so ScoreIt flags anything else in case of a typo. If someone shot the moon, it won't be 26 — just save it.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Someone left halfway through a series.</summary>
+          <div class="faq-body">
+            <p>No problem — when you add each night, uncheck them under <strong>Who Played</strong>. The series standings show how many nights each person played.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>I recorded a game on the wrong date.</summary>
+          <div class="faq-body">
+            <p>Open the game and tap its <strong>Date</strong> in the Game section to change it. A series' start date is in its Setup section.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I see my games on my iPad too?</summary>
+          <div class="faq-body">
+            <p>ScoreIt runs on iPad, but games don't sync between devices — each one keeps its own. Score on whichever device stays at the table.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I report a bug or ask for a game to be added?</summary>
+          <div class="faq-body">
+            <p>Head to the <a href="support.html">Support page</a> and send an email. For a new game, tell me how it's scored and how you know when it's over.</p>
+          </div>
+        </details>
+
+      </section>
+
+    </div><!-- /help-content -->
+  </div><!-- /help-layout -->
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>© 2026 ScoreIt · Built by Bruce Barclay</span>
+    <ul class="footer-links">
+      <li><a href="help.html">Help</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="https://azbarclay.com/">Other Apps from the Developer</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

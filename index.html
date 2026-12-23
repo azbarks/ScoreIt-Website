@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScoreIt</title>
+<meta name="description" content="A score pad for the card table. Running totals and standings for Hearts, Rummy 500, Rummikub, Five Crowns, Phase 10, Farkle, Spades, Euchre or any game — plus a series of games over a trip.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── Hero ── */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 60px;
+  align-items: center;
+  padding: 80px 0 72px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--ember-pale);
+  color: var(--ember);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 22px;
+  color: var(--ink);
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--ember);
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--ink-muted);
+  max-width: 46ch;
+  margin-bottom: 36px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn-soon {
+  background: var(--ember-pale);
+  color: var(--ember);
+  border: 1.5px solid var(--ember);
+  cursor: default;
+}
+.btn-soon:hover { transform: none; box-shadow: none; }
+
+.hero-phone {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.phone-frame {
+  width: 240px;
+  background: var(--nav-bg);
+  border-radius: 38px;
+  border: 6px solid rgba(255,255,255,.12);
+  box-shadow: 0 30px 80px rgba(18,63,42,.32), 0 0 0 1px rgba(255,255,255,.04);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-notch {
+  width: 80px;
+  height: 26px;
+  background: var(--nav-bg);
+  border-radius: 0 0 16px 16px;
+  align-self: center;
+  margin-top: -1px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* The mock screen is always light, like the app in light mode. */
+.phone-screen {
+  flex: 1;
+  background: #F2F2F7;
+  padding: 14px 12px 18px;
+  overflow: hidden;
+}
+
+.mock-title {
+  font-family: system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #111;
+  margin-bottom: 10px;
+}
+
+.mock-list {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  overflow: hidden;
+}
+
+.mock-row {
+  display: flex;
+  gap: 9px;
+  padding: 9px 10px;
+  border-bottom: 1px solid #ECECEF;
+  align-items: center;
+}
+.mock-row:last-child { border-bottom: none; }
+
+.mock-thumb {
+  width: 34px; height: 34px;
+  border-radius: 7px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+.thumb-a { background: linear-gradient(135deg, #7A3A1A, #C4672A); }
+.thumb-b { background: linear-gradient(135deg, #B07A2A, #E8B860); }
+.thumb-c { background: linear-gradient(135deg, #4A2412, #8E4A22); }
+
+.mock-body { flex: 1; min-width: 0; }
+.mock-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.mock-meat {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #111;
+  white-space: nowrap;
+}
+.mock-pill {
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 8px;
+}
+.pill-reading  { background: #FDEBD9; color: #E07B1F; }
+.pill-finished { background: #DDF2E3; color: #2E9E4F; }
+.pill-shelf    { background: #EFE3F8; color: #9B59D0; }
+.mock-stars {
+  font-size: 9px;
+  color: #F5B400;
+  letter-spacing: -.5px;
+  white-space: nowrap;
+}
+.mock-final {
+  margin-left: auto;
+  font-size: 9px;
+  font-weight: 700;
+  color: #8A8A90;
+}
+.mock-section {
+  font-size: 9px;
+  font-weight: 600;
+  color: #8A8A90;
+  text-transform: uppercase;
+  margin: 10px 4px 4px;
+}
+.mock-icon {
+  width: 22px;
+  flex-shrink: 0;
+  font-size: 15px;
+  text-align: center;
+  align-self: flex-start;
+  padding-top: 1px;
+}
+.mock-seg {
+  display: flex;
+  background: #E3E3E8;
+  border-radius: 7px;
+  padding: 2px;
+  margin-bottom: 8px;
+}
+.mock-seg span {
+  flex: 1;
+  text-align: center;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #333;
+  padding: 3px 0;
+  border-radius: 5px;
+}
+.mock-seg .on { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.mock-sub {
+  font-size: 10.5px;
+  color: #8A8A90;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mock-meta {
+  font-size: 9.5px;
+  color: #8A8A90;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Trust bar ── */
+.trust-bar {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 0;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .9rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.trust-icon { font-size: 1.2rem; }
+
+/* ── Features ── */
+.features { padding: 80px 0 0; }
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+.feature-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+}
+.icon-ember { background: var(--ember-pale); }
+.icon-flame { background: var(--flame-light); }
+
+.feature-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+.feature-card p {
+  font-size: .92rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+/* ── How it works ── */
+.how {
+  padding: 80px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.how-steps { display: flex; flex-direction: column; gap: 28px; }
+.step {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+.step-num {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--ember);
+  color: white;
+  font-weight: 700;
+  font-size: .9rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.step-body h4 { font-size: 1rem; margin-bottom: 4px; }
+.step-body p  { font-size: .9rem; color: var(--ink-muted); max-width: 38ch; }
+
+.how-visual {
+  background: var(--char-deep);
+  border-radius: 16px;
+  height: 340px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.how-visual img {
+  width: 220px;
+  height: 220px;
+  border-radius: 48px;
+  box-shadow: 0 20px 60px rgba(18,63,42,.30);
+}
+
+/* ── iCloud band ── */
+.icloud-band {
+  margin-top: 80px;
+  background: var(--char-deep);
+  border-radius: 16px;
+  padding: 48px 52px;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.icloud-band h2 {
+  color: white;
+  font-size: 1.7rem;
+  margin-bottom: 10px;
+}
+.icloud-band p {
+  color: #C2D6C9;
+  font-size: .95rem;
+}
+.icloud-band .btn-primary { white-space: nowrap; }
+
+/* ── Responsive ── */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-top: 56px; }
+  .hero-phone { display: none; }
+  .how { grid-template-columns: 1fr; }
+  .how-visual { display: none; }
+  .icloud-band { padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/icon.png" alt="" class="nav-logo-icon">
+      ScoreIt
+    </a>
+    <ul class="nav-links">
+      <li><a href="help.html">Help</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="#download" class="nav-cta">Download</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<div class="page-content">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="hero-tag">
+        <span>📱</span> Coming soon to the App Store
+      </div>
+      <h1>Put away the pencil. <em>Keep score in a tap.</em></h1>
+      <p class="hero-sub">ScoreIt is the score pad for the card table. It adds up every hand, shows who's winning, and knows the rules — whether low or high wins and when the game is over — for Hearts, Rummy 500, Phase 10, Spades and more.</p>
+      <div class="hero-actions" id="download">
+        <!-- TODO at release: swap for the real App Store link, like PrayIt's
+             <a href="https://apps.apple.com/us/app/scoreit/id…" class="btn btn-primary" target="_blank" rel="noopener">⬇ Download on the App Store</a> -->
+        <span class="btn btn-soon" aria-label="ScoreIt is coming soon to the App Store">🃏 Coming soon to the App Store</span>
+        <a href="help.html" class="btn btn-ghost">See how it works</a>
+      </div>
+    </div>
+
+    <div class="hero-phone" aria-hidden="true">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="mock-title">ScoreIt</div>
+          <div class="mock-section">Series</div>
+          <div class="mock-list">
+            <div class="mock-row">
+              <div class="mock-icon">📅</div>
+              <div class="mock-body">
+                <div class="mock-meat">Alaska Cruise</div>
+                <div class="mock-sub">Most nights won · 4 players</div>
+                <div class="mock-meta">5 nights · Leading: Bruce · 3 wins</div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-section">Games</div>
+          <div class="mock-list">
+            <div class="mock-row">
+              <div class="mock-icon">♥️</div>
+              <div class="mock-body">
+                <div class="mock-top"><span class="mock-meat">Hearts</span></div>
+                <div class="mock-sub">Hearts · 4 players</div>
+                <div class="mock-meta">Oct 4 · Leading: Ann · 38</div>
+              </div>
+            </div>
+            <div class="mock-row">
+              <div class="mock-icon">🎲</div>
+              <div class="mock-body">
+                <div class="mock-top"><span class="mock-meat">Farkle</span><span class="mock-final">Final</span></div>
+                <div class="mock-sub">Farkle · 5 players</div>
+                <div class="mock-meta">Oct 2 · Winner: Dave · 10,250</div>
+              </div>
+            </div>
+            <div class="mock-row">
+              <div class="mock-icon">♠️</div>
+              <div class="mock-body">
+                <div class="mock-top"><span class="mock-meat">Spades</span><span class="mock-final">Final</span></div>
+                <div class="mock-sub">Spades · 2 teams</div>
+                <div class="mock-meta">Sep 28 · Winner: Us · 512</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust bar -->
+  <div class="trust-bar">
+    <div class="trust-item"><span class="trust-icon">✈️</span> Works offline — no internet needed</div>
+    <div class="trust-item"><span class="trust-icon">🔒</span> Your games stay on your device</div>
+    <div class="trust-item"><span class="trust-icon">🚫</span> No ads. No subscriptions. No tracking.</div>
+    <div class="trust-item"><span class="trust-icon">🍎</span> Requires iOS 17 or later</div>
+  </div>
+
+  <!-- Features -->
+  <section class="features">
+    <p class="eyebrow">What's inside</p>
+    <h2 class="section-title">Everything the scorepad did — and the math, too</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon icon-ember">♠️</div>
+        <h3>The rules, built in</h3>
+        <p>Hearts, Rummy 500, Rummikub, Five Crowns, Phase 10, Farkle, Spades and Euchre each know whether high or low wins, the target score, and how a hand is scored. <strong>Generic</strong> covers everything else.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-flame">✏️</div>
+        <h3>A hand at a time</h3>
+        <p>Enter each player's points and see the projected totals before you save. Hearts and Rummikub even check that the hand adds up.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-ember">🏆</div>
+        <h3>Standings at a glance</h3>
+        <p>Everyone in order with their total and round wins. When someone hits the target, the game ends itself and crowns the winner.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-flame">🔧</div>
+        <h3>Fix any round</h3>
+        <p>Typo three hands ago? Tap the round, fix the score, and every total updates. Swipe to delete a hand you entered twice.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-ember">📅</div>
+        <h3>Series for trips</h3>
+        <p>A cruise, a weekend, a season of game nights — play a different game each night and crown one overall champion, by nights won or total score.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-flame">👥</div>
+        <h3>Remembers your players</h3>
+        <p>Names you've used before are one tap away, so starting tonight's game takes seconds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how">
+    <div>
+      <p class="eyebrow">How it works</p>
+      <h2 class="section-title">Deal, play, tap in the score</h2>
+      <div class="how-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Pick the game</h4>
+            <p>Choose the game type and tap in the players — or the teams for Spades and Euchre.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Enter each hand</h4>
+            <p>After every hand, tap + and enter everyone's points. The standings update right away.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Crown the winner</h4>
+            <p>The game ends when someone reaches the target — or when you say so.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="how-visual" aria-hidden="true"><img src="images/icon.png" alt=""></div>
+  </section>
+
+  <!-- Band -->
+  <div class="icloud-band">
+    <div>
+      <h2>Works anywhere the cards come out</h2>
+      <p>On a cruise ship, at the cabin, on a plane — ScoreIt never needs the internet. No account to create, nothing to sign in to.</p>
+    </div>
+    <a href="help.html" class="btn btn-primary">Read the Help</a>
+  </div>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>© 2026 ScoreIt · Built by Bruce Barclay</span>
+    <ul class="footer-links">
+      <li><a href="help.html">Help</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="https://azbarclay.com/">Other Apps from the Developer</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
