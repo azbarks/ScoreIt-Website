@@ -4,7 +4,7 @@ Static marketing / support site for the ScoreIt iOS app (source: `../ScoreIt-iPh
 To be published as GitHub repo **ScoreIt-Website** with GitHub Pages →
 https://azbarks.github.io/ScoreIt-Website — `../../../app_web/index.html` links to `help.html`,
 so keep that repo name and `help.html` filename.
-Same structure as the BookIt (`../bookit_website`) and GrillIt (`../grillIt_website`) sites —
+Same structure as the BookIt (`../../BookIt/BookIt-Website`) and GrillIt (`../../GrillIt/GrillIt-Website`) sites —
 plain HTML + one shared `style.css`, no build step, no JavaScript.
 
 ## Pages
